@@ -1,0 +1,20 @@
+name: game_storage
+services:
+  storage:
+    image: rustfs/rustfs:1.0.6
+    command: ["/data"]
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    environment:
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      # Credenciais locais, ajustáveis pelo .env.
+      RUSTFS_ACCESS_KEY: "${RUSTFS_ACCESS_KEY:-TRILHADEV}"
+      RUSTFS_SECRET_KEY: "${RUSTFS_SECRET_KEY:-trilha-azul-local}"
+    volumes:
+      - rustfs-data:/data
+
+volumes:
+  rustfs-data:
