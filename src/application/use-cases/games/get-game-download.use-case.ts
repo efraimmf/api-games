@@ -5,12 +5,12 @@ import type {
 	GetGameDownloadPort,
 } from "../../ports/in/get-game-download.port";
 import type { GameCatalogRepository } from "../../ports/out/game-catalog.repository";
-import type { GameStorage } from "../../ports/out/game-storage";
+import type { GameStorageRepository } from "../../ports/out/game-storage.repository";
 
 export class GetGameDownloadUseCase implements GetGameDownloadPort {
 	constructor(
 		private readonly catalog: GameCatalogRepository,
-		private readonly storage: GameStorage,
+		private readonly storage: GameStorageRepository,
 	) {}
 
 	async getDownload(

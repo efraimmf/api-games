@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common";
 import { GamesController } from "../../adapters/in/http/controllers/games.controller";
 import { JsonGameCatalogRepository } from "../../adapters/out/persistence/json-game-catalog.repository";
-import { S3GameStorage } from "../../adapters/out/storage/s3-game.storage";
+import { S3GameStorageRepository } from "../../adapters/out/storage/s3-game.storage.repository";
 import { GET_GAME_DETAILS } from "../../application/ports/in/get-game-details.port";
 import { GET_GAME_DOWNLOAD } from "../../application/ports/in/get-game-download.port";
 import { LIST_GAMES } from "../../application/ports/in/list-games.port";
@@ -10,9 +10,9 @@ import {
 	type GameCatalogRepository,
 } from "../../application/ports/out/game-catalog.repository";
 import {
-	GAME_STORAGE,
-	type GameStorage,
-} from "../../application/ports/out/game-storage";
+	GAME_STORAGE_REPOSITORY,
+	type GameStorageRepository,
+} from "../../application/ports/out/game-storage.repository";
 import { GetGameDetailsUseCase } from "../../application/use-cases/games/get-game-details.use-case";
 import { GetGameDownloadUseCase } from "../../application/use-cases/games/get-game-download.use-case";
 import { ListGamesUseCase } from "../../application/use-cases/games/list-games.use-case";
@@ -25,8 +25,8 @@ import { ListGamesUseCase } from "../../application/use-cases/games/list-games.u
 			useFactory: () => new JsonGameCatalogRepository(),
 		},
 		{
-			provide: GAME_STORAGE,
-			useFactory: () => new S3GameStorage(),
+			provide: GAME_STORAGE_REPOSITORY,
+			useFactory: () => new S3GameStorageRepository(),
 		},
 		{
 			provide: LIST_GAMES,
@@ -42,8 +42,8 @@ import { ListGamesUseCase } from "../../application/use-cases/games/list-games.u
 		},
 		{
 			provide: GET_GAME_DOWNLOAD,
-			inject: [GAME_CATALOG_REPOSITORY, GAME_STORAGE],
-			useFactory: (catalog: GameCatalogRepository, storage: GameStorage) =>
+			inject: [GAME_CATALOG_REPOSITORY, GAME_STORAGE_REPOSITORY],
+			useFactory: (catalog: GameCatalogRepository, storage: GameStorageRepository) =>
 				new GetGameDownloadUseCase(catalog, storage),
 		},
 	],

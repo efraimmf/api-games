@@ -1,4 +1,4 @@
-import type { Game } from "../../../domain/entities/game";
+import type { Game } from "../../../domain/game";
 
 export const GAME_CATALOG_REPOSITORY = Symbol("GAME_CATALOG_REPOSITORY");
 

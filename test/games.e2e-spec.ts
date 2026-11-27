@@ -5,8 +5,8 @@ import type { App } from "supertest/types";
 import { AppModule } from "../src/app.module";
 import {
 	GAME_STORAGE,
-	type GameStorage,
-} from "../src/application/ports/out/game-storage";
+	type GameStorageRepository,
+} from "../src/application/ports/out/game-storage.repository";
 
 describe("API Games (e2e)", () => {
 	const game = {
@@ -19,7 +19,7 @@ describe("API Games (e2e)", () => {
 		expiresIn: 300,
 	};
 	const createDownloadLink = jest.fn<
-		ReturnType<GameStorage["createDownloadLink"]>,
+		ReturnType<GameStorageRepository["createDownloadLink"]>,
 		[string]
 	>();
 	let app: INestApplication<App>;

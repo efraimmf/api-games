@@ -7,12 +7,12 @@ import {
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import type {
 	GameDownloadLink,
-	GameStorage,
-} from "../../../application/ports/out/game-storage";
+	GameStorageRepository,
+} from "../../../application/ports/out/game-storage.repository";
 
 const DOWNLOAD_URL_EXPIRATION_SECONDS = 300;
 
-export class S3GameStorage implements GameStorage {
+export class S3GameStorageRepository implements GameStorageRepository {
 	private readonly client: S3Client;
 	private readonly bucket: string;
 
