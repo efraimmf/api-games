@@ -1,7 +1,4 @@
 import { Module } from "@nestjs/common";
-import { GamesController } from "../../adapters/in/http/controllers/games.controller";
-import { JsonGameCatalogRepository } from "../../adapters/out/repository/json-game-catalog.repository";
-import { S3GameStorageRepository } from "../../adapters/out/repository/s3-game.storage.repository";
 import { GET_GAME_DETAILS } from "../../application/ports/in/get-game-details.port";
 import { GET_GAME_DOWNLOAD } from "../../application/ports/in/get-game-download.port";
 import { LIST_GAMES } from "../../application/ports/in/list-games.port";
@@ -16,6 +13,9 @@ import {
 import { GetGameDetailsUseCase } from "../../application/use-cases/games/get-game-details.use-case";
 import { GetGameDownloadUseCase } from "../../application/use-cases/games/get-game-download.use-case";
 import { ListGamesUseCase } from "../../application/use-cases/games/list-games.use-case";
+import { GamesController } from "../adapters/in/http/controllers/games.controller";
+import { JsonGameCatalogRepository } from "../adapters/out/repository/json-game-catalog.repository";
+import { S3GameStorageRepository } from "../adapters/out/repository/s3-game.storage.repository";
 
 @Module({
 	controllers: [GamesController],

@@ -1,5 +1,5 @@
 import { Module } from "@nestjs/common";
-import { GamesModule } from "./infrastructure/modules/games.module";
+import { GamesModule } from "./infrastructure/config/games.module";
 
 @Module({
 	imports: [GamesModule],

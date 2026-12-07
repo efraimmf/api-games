@@ -7,18 +7,9 @@ import {
 	ApiServiceUnavailableResponse,
 	ApiTags,
 } from "@nestjs/swagger";
-import {
-	GET_GAME_DETAILS,
-	type GetGameDetailsPort,
-} from "../../../../application/ports/in/get-game-details.port";
-import {
-	GET_GAME_DOWNLOAD,
-	type GetGameDownloadPort,
-} from "../../../../application/ports/in/get-game-download.port";
-import {
-	LIST_GAMES,
-	type ListGamesPort,
-} from "../../../../application/ports/in/list-games.port";
+import { GET_GAME_DETAILS, type GetGameDetailsPort } from "../../../../../application/ports/in/get-game-details.port";
+import { GET_GAME_DOWNLOAD, type GetGameDownloadPort } from "../../../../../application/ports/in/get-game-download.port";
+import { LIST_GAMES, type ListGamesPort } from "../../../../../application/ports/in/list-games.port";
 import { GameDownloadResponseDto } from "../dtos/game/game-download-response.dto";
 import { GameResponseDto } from "../dtos/game/game-response.dto";
 
