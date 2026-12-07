@@ -17,7 +17,7 @@ export class GameDownloadResponseDto {
 		url: string,
 		expiresIn: number
 	){
-		this.url = url,
+		this.url = url
 		this.expiresIn = expiresIn
 	}
 }
